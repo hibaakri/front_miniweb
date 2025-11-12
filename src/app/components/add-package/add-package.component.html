@@ -1,0 +1,40 @@
+<div class="page-container">
+  <h2 class="page-title">📦 Add New Package</h2>
+
+  <form (ngSubmit)="addPackage()" #packageForm="ngForm" class="form-card glass-card">
+
+    <!-- Weight -->
+    <div class="form-group">
+      <label>Weight (kg)</label>
+      <input type="number" [(ngModel)]="packageData.weight" name="weight" required min="0.1" placeholder="e.g. 2.5">
+    </div>
+
+    <!-- Dimensions -->
+    <div class="form-group">
+      <label>Dimensions</label>
+      <input type="text" [(ngModel)]="packageData.dimension" name="dimension" placeholder="e.g. 30×20×15 cm" required>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label>Description</label>
+      <textarea [(ngModel)]="packageData.description" name="description" rows="3" placeholder="Package content..."></textarea>
+    </div>
+
+    <!-- Delivery Selection -->
+    <div class="form-group">
+      <label>Assign to Delivery</label>
+      <select [(ngModel)]="packageData.deliv.idDelivery" name="idDelivery" required>
+        <option value="" disabled selected>Select a delivery</option>
+
+        <!-- ✅ On n’affiche plus l’idDelivery -->
+        <option *ngFor="let delivery of deliveries" [value]="delivery.idDelivery">
+          {{ delivery.priorty }} • {{ delivery.pointStarting }} → {{ delivery.pointArrival }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-primary" [disabled]="packageForm.invalid">✅ Save Package</button>
+  </form>
+</div>

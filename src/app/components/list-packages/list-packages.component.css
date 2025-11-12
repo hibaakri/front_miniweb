@@ -1,0 +1,128 @@
+/* 🌟 Background général */
+.page-container {
+  background: linear-gradient(120deg, #007bff, #00c6ff);
+  min-height: 100vh;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 📦 Titre principal */
+.page-title {
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+/* ➕ Bouton Add Package */
+.btn-add {
+  background: #ffffff;
+  color: #007bff;
+  border: none;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-add:hover {
+  background: #007bff;
+  color: white;
+}
+
+/* 🎴 Conteneur de cartes */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* 🟦 Carte 3D de chaque colis */
+.package-card-3d {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease-in-out;
+  transform: perspective(1000px) rotateX(0deg);
+}
+
+.package-card-3d:hover {
+  transform: perspective(1000px) translateY(-10px) rotateX(3deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ⛓ En-tête de la carte */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag {
+  background: #ffcc00;
+  color: black;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* 📌 Corps */
+.card-body p {
+  margin: 5px 0;
+  color: #333;
+}
+
+/* ✅ Boutons de la carte */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-update {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-update:hover {
+  background-color: #0056b3;
+}
+
+.btn-delete {
+  background-color: #ff4d4d;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  background-color: #cc0000;
+}
+
+/* ⚠ Si aucun colis */
+.no-data {
+  color: white;
+  font-size: 20px;
+  margin-top: 20px;
+  font-weight: bold;
+}

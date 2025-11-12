@@ -1,0 +1,33 @@
+<div class="page-container">
+  <h2 class="page-title">📦 Packages List</h2>
+
+  <div class="cards-container">
+    <div class="package-card-3d" *ngFor="let pkg of packages">
+      <div class="card-header">
+        <span class="tag">ID: {{ pkg.idPackage }}</span>
+      </div>
+
+      <div class="card-body">
+        <p><strong>Weight:</strong> {{ pkg.weight }} kg</p>
+        <p><strong>Dimension:</strong> {{ pkg.dimension }}</p>
+        <p><strong>Description:</strong> {{ pkg.description }}</p>
+
+        <!-- ❌ Delivery ID supprimé -->
+        <!-- Si tu veux afficher plus tard des infos, tu peux les remettre ici -->
+      </div>
+
+      <div class="card-footer">
+        <button 
+          class="btn-update" 
+          [routerLink]="['/edit-package', pkg.idPackage]">
+          ✏ Update
+        </button>
+        <button class="btn-delete" (click)="deletePackage(pkg.idPackage)">🗑 Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="packages.length === 0" class="no-data">
+    ⚠ No packages found.
+  </div>
+</div>

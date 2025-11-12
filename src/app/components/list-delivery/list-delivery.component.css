@@ -1,0 +1,107 @@
+/* 🌐 Global */
+.page-container {
+  font-family: 'Poppins', sans-serif;
+  padding: 40px;
+  background: linear-gradient(135deg, #005bea, #00c6fb);
+  min-height: 100vh;
+}
+
+/* 🏷 Title */
+.page-title {
+  color: white;
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+/* 🔍 Filtre style glassmorphism */
+.filter-bar {
+  display: flex;
+  gap: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.filter-bar select,
+.filter-bar input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 180px;
+}
+
+/* 🧊 3D Cards */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.delivery-card-3d {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+
+.delivery-card-3d:hover {
+  transform: translateY(-10px) rotateX(5deg);
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Priority */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.priority {
+  background-color: #ffc107;
+  color: #000;
+  font-weight: bold;
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+/* Footer Buttons */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-update {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.btn-update:hover {
+  background: #0056b3;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.btn-delete:hover {
+  background: #b71c1c;
+}
