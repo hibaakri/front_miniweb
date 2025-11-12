@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page d'accueil</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Style personnalisé */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+    }
+    .welcome-section {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .welcome-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .welcome-section p {
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+    .carousel-item img {
+      height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .posts-section {
+      padding: 50px 20px;
+    }
+    .post-card {
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      background-color: white;
+      transition: transform 0.3s ease;
+    }
+    .post-card:hover {
+      transform: translateY(-5px);
+    }
+    .features-section {
+      background-color: #2575fc;
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .feature-card {
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 30px;
+      margin: 20px 0;
+      transition: transform 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    /* Section À propos */
+    .about-section {
+      background-color: #f8f9fa;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .about-section h2 {
+      font-weight: bold;
+      color: #2575fc;
+      margin-bottom: 30px;
+    }
+    .about-section p.lead {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+    }
+    .about-section .card {
+      border-radius: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .about-section .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <h1>Bienvenue sur SpeedyGo!</h1>
+    <p>La solution rapide, sécurisée et pratique pour vos trajets et livraisons</p>
+    <a href="#features" class="btn btn-light btn-lg mt-4">Découvrir nos services</a>
+  </section>
+
+  <!-- Carousel / Publicités -->
+  <section class="container my-5">
+    <h2 class="mb-4 text-center">Promotions et nouveautés</h2>
+    <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://picsum.photos/900/400?random=1" class="d-block w-100" alt="Promo 1">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Offre spéciale trajet urbain</h5>
+            <p>Réservez maintenant et bénéficiez de -20%</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/900/400?random=2" class="d-block w-100" alt="Promo 2">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Livraison express</h5>
+            <p>Recevez vos colis en moins de 24h</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/900/400?random=3" class="d-block w-100" alt="Promo 3">
+          <div class="carousel-caption d-none d-md-block">
+            <h5>Service covoiturage flexible</h5>
+            <p>Réservez et partagez vos trajets facilement</p>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Précédent</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Suivant</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Posts / Publications -->
+  <section class="posts-section container">
+    <h2 class="mb-4 text-center">Publications récentes</h2>
+    <div class="row">
+      <div class="col-md-4" *ngFor="let post of posts">
+        <div class="post-card p-3">
+          <img src="https://picsum.photos/400/200?random={{post.id}}" class="img-fluid mb-3" alt="Post Image">
+          <h5>{{ post.title }}</h5>
+          <p>{{ post.content }}</p>
+          <a href="#" class="btn btn-primary btn-sm">Lire plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / Services -->
+  <section id="features" class="features-section">
+    <h2 class="mb-5">Nos Services</h2>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <h4>Covoiturage</h4>
+            <p>Réservez un trajet partagé et économisez de l'argent.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <h4>Livraison de colis</h4>
+            <p>Envoyez vos colis rapidement et en toute sécurité.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <h4>Trajets urbains</h4>
+            <p>Déplacez-vous facilement dans la ville avec nos chauffeurs fiables.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos de l'application -->
+  <section class="about-section">
+    <div class="container">
+      <h2>À propos de SpeedyGo</h2>
+      <p class="lead">
+        SpeedyGo est votre solution tout-en-un pour vos trajets urbains, interurbains et vos livraisons de colis.
+        Notre objectif est de vous offrir une expérience rapide, sécurisée et pratique grâce à notre application facile à utiliser et nos chauffeurs professionnels.
+      </p>
+      <div class="row justify-content-center">
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <h5 class="card-title">Trajets fiables</h5>
+            <p class="card-text">Réservez facilement vos trajets avec des chauffeurs vérifiés et fiables.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <h5 class="card-title">Livraison rapide</h5>
+            <p class="card-text">Envoyez vos colis en toute sécurité avec un suivi en temps réel.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <h5 class="card-title">Service client</h5>
+            <p class="card-text">Notre équipe est disponible 24/7 pour répondre à toutes vos questions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

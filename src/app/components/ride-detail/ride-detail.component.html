@@ -1,0 +1,71 @@
+<div class="container mt-5">
+
+  <!-- Loader -->
+  <app-loader *ngIf="loading"></app-loader>
+
+  <!-- Ride Details Card -->
+  <div *ngIf="!loading && ride" class="card ride-detail-card shadow-sm p-4 mb-4">
+    <h3 class="fw-bold text-primary mb-3">{{ ride.departureCity }} → {{ ride.arrivalCity }}</h3>
+
+    <div class="row mb-3">
+      <div class="col-md-6 mb-2">
+        <p class="mb-1"><strong>Date :</strong> {{ ride.date || '—' }}</p>
+        <p class="mb-1"><strong>Heure de départ :</strong> {{ ride.departureTime || '—' }}</p>
+      </div>
+      <div class="col-md-6 mb-2">
+        <p class="mb-1"><strong>Places disponibles :</strong> {{ ride.availableSeats }}</p>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-start gap-2 mt-3">
+      <button class="btn btn-primary btn-lg" (click)="reserve()" [disabled]="ride.availableSeats <= 0">
+        Réserver
+      </button>
+      <button class="btn btn-outline-secondary btn-lg" (click)="router.navigate(['/rides'])">
+        Retour
+      </button>
+    </div>
+  </div>
+
+  <!-- No ride selected -->
+  <div *ngIf="!loading && !ride" class="alert alert-warning shadow-sm">
+    Aucun ride sélectionné.
+  </div>
+
+</div>
+
+<style>
+  .ride-detail-card {
+    border-radius: 15px;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ride-detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+    border: none;
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  }
+
+  .btn-outline-secondary {
+    border-radius: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .ride-detail-card {
+      padding: 20px;
+    }
+    .btn-lg {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

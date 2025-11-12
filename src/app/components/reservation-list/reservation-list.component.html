@@ -1,0 +1,99 @@
+<!-- reservation-list.component.html -->
+<div class="container mt-5">
+
+  <!-- Titre principal dans une card -->
+  <div class="card main-title-card mb-5 text-center shadow-sm">
+    <div class="card-body">
+      <h2 class="fw-bold display-5 text-dark">Mes Réservations</h2>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <app-loader *ngIf="loading"></app-loader>
+
+  <!-- Liste des réservations -->
+  <div class="row g-4" *ngIf="!loading && reservations.length > 0">
+    <div *ngFor="let r of reservations" class="col-md-6 col-lg-4">
+      <div class="card reservation-card h-100 shadow-sm border-0">
+
+        <!-- Section Nom -->
+        <div class="card-header name-section text-center text-gradient fw-bold">
+          {{ r.clientName || '—' }}
+        </div>
+
+        <!-- Section détails -->
+        <div class="card-body details-section">
+          <p class="mb-1"><strong>Trajet :</strong> {{ r.departureCity }} → {{ r.arrivalCity }}</p>
+          <p class="mb-1"><strong>Places réservées :</strong> {{ r.seats || '—' }}</p>
+          <p class="mb-1 text-muted small">Réservation confirmée</p>
+        </div>
+
+        <!-- Bouton annuler -->
+        <div class="card-footer text-center bg-white border-0">
+          <button class="btn btn-cancel" (click)="cancel(r.id)">Annuler</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Aucune réservation -->
+  <div *ngIf="!loading && reservations.length === 0" class="alert alert-info text-center">
+    Aucune réservation
+  </div>
+
+</div>
+
+<!-- Styles personnalisés -->
+<style>
+  /* Card principale */
+  .main-title-card {
+    border-radius: 20px;
+    background-color: #f8f9fa;
+    padding: 20px 10px;
+  }
+
+  /* Cartes des réservations */
+  .reservation-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+  }
+  .reservation-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  }
+
+  /* Section Nom */
+  .name-section {
+    background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);
+    color: white;
+    font-size: 1.3rem;
+    padding: 12px 0;
+  }
+
+  /* Section Détails */
+  .details-section {
+    padding: 15px;
+  }
+  .details-section strong {
+    color: #555;
+  }
+
+  /* Bouton Annuler */
+  .btn-cancel {
+    background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 8px 25px;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .btn-cancel:hover {
+    background: linear-gradient(135deg, #ff4b2b 0%, #ff416c 100%);
+    transform: translateY(-2px);
+    color: white;
+  }
+</style>
