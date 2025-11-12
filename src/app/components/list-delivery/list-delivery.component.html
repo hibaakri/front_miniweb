@@ -1,0 +1,47 @@
+<div class="page-container">
+  <h2 class="page-title">📦 Delivery Dashboard</h2>
+
+  <!-- ✅ Filtres (priorité uniquement) -->
+  <div class="filter-bar glass-card">
+    <div>
+      <label>Priority</label>
+      <select [(ngModel)]="priorityFilter" (change)="applyFilters()">
+        <option value="">All</option>
+        <option value="STANDARD">Standard</option>
+        <option value="EXPRESS">Express</option>
+        <option value="URGENT">Urgent</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ✅ Cartes 3D -->
+  <div class="cards-container">
+    <div class="delivery-card-3d" *ngFor="let delivery of filteredDeliveries">
+      <div class="card-header">
+        <span class="priority">{{ delivery.priorty }}</span>
+      </div>
+
+      <div class="card-body">
+        <p><b>Date :</b> {{ delivery.dateDelivery | date }}</p>
+        <p><b>Status :</b> {{ delivery.statusDelivery }}</p>
+        <p><b>From :</b> {{ delivery.pointStarting }}</p>
+        <p><b>To :</b> {{ delivery.pointArrival }}</p>
+        <p><b>Distance :</b> {{ delivery.distanceDelivery }} km</p>
+      </div>
+
+      <div class="card-footer">
+        <button 
+  class="btn-update" 
+  [routerLink]="['/edit-delivery', delivery.idDelivery]">
+  ✏ Update
+</button>
+        <button class="btn-delete" (click)="deleteDelivery(delivery.idDelivery)">🗑 Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Message si aucune donnée -->
+  <div *ngIf="filteredDeliveries.length === 0" class="no-delivery">
+    <p>⚠ Aucune livraison trouvée.</p>
+  </div>
+</div>

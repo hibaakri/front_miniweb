@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>➕ Ajouter un nouveau produit</h2>
+
+  <form (ngSubmit)="ajouterProduit()">
+    <div class="mb-3">
+      <label>Nom du produit :</label>
+      <input type="text" class="form-control" [(ngModel)]="produit.nomProduit" name="nomProduit" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Description :</label>
+      <textarea class="form-control" [(ngModel)]="produit.description" name="description" required></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Quantité :</label>
+      <input type="number" class="form-control" [(ngModel)]="produit.quantiteProduit" name="quantiteProduit" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Prix :</label>
+      <input type="number" class="form-control" [(ngModel)]="produit.prixProduit" name="prixProduit" required>
+    </div>
+
+   
+
+    <button type="submit" class="btn btn-success">Ajouter</button>
+  </form>
+</div>
+

@@ -1,0 +1,90 @@
+/* 🎨 Background général */
+.page-container {
+  background: linear-gradient(120deg, #007bff, #00c6ff);
+  min-height: 100vh;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🏷️ Titre */
+.page-title {
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 🧊 Carte glass effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 30px;
+  width: 450px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transform: perspective(1000px) rotateX(0deg);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px) rotateX(2deg);
+}
+
+/* 🧾 Champs du formulaire */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #007bff;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+/* Effet focus animé */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #ffcc00;
+  box-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+}
+
+/* ✅ Bouton */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(45deg, #007bff, #00c6ff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #00c6ff, #007bff);
+  transform: scale(1.03);
+}
+
+.btn-primary:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}

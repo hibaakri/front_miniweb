@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2>📦 Liste des produits</h2>
+  <button class="btn btn-primary mb-3" routerLink="/create-produit">➕ Ajouter un produit</button>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Quantité</th>
+        <th>Prix (DT)</th>
+       
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let produit of produits">
+        <td>{{ produit.idProduit }}</td>
+        <td>{{ produit.nomProduit }}</td>
+        <td>{{ produit.description }}</td>
+        <td>{{ produit.quantiteProduit }}</td>
+        <td>{{ produit.prixProduit | number: '1.2-2' }}</td>
+       
+        <td>
+          <button class="btn btn-info btn-sm me-1" (click)="voirProduit(produit.idProduit)">👁️ Voir</button>
+          <button class="btn btn-warning btn-sm me-1" (click)="modifierProduit(produit.idProduit)">✏️ Modifier</button>
+          <button class="btn btn-danger btn-sm" (click)="supprimerProduit(produit.idProduit)">🗑️ Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

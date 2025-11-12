@@ -1,0 +1,17 @@
+<div class="container mt-4" *ngIf="produit">
+  <h2 class="text-primary fw-bold mb-4">👁️ Détails du produit</h2>
+
+  <table class="table table-bordered mt-3">
+    <tr><th>ID</th><td>{{ produit?.idProduit }}</td></tr>
+    <tr><th>Nom</th><td>{{ produit?.nomProduit }}</td></tr>
+    <tr><th>Description</th><td>{{ produit?.description }}</td></tr>
+    <tr><th>Quantité</th><td>{{ produit?.quantiteProduit }}</td></tr>
+    <tr><th>Prix</th><td>{{ produit?.prixProduit }} DT</td></tr>
+  </table>
+
+  <button class="btn btn-secondary mt-3" (click)="retour()">↩️ Retour</button>
+</div>
+
+<div class="text-center mt-5" *ngIf="!produit">
+  <p class="text-muted">Chargement des informations...</p>
+</div>

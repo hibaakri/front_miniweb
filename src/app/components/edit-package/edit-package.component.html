@@ -1,0 +1,33 @@
+<div class="page-container">
+  <h2 class="page-title">✏ Update Package</h2>
+
+  <form (ngSubmit)="updatePackage()" #editForm="ngForm" class="form-card">
+    <div class="form-group">
+      <label>Weight (kg)</label>
+      <input type="number" [(ngModel)]="packageData.weight" name="weight" required>
+    </div>
+
+    <div class="form-group">
+      <label>Dimensions</label>
+      <input type="text" [(ngModel)]="packageData.dimension" name="dimension" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea [(ngModel)]="packageData.description" name="description" rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Assign to Delivery</label>
+      <select [(ngModel)]="packageData.deliv.idDelivery" name="idDelivery" required>
+        <option *ngFor="let delivery of deliveries" [value]="delivery.idDelivery">
+          Delivery #{{ delivery.idDelivery }} | {{ delivery.priorty }} | {{ delivery.pointStarting }} → {{ delivery.pointArrival }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-primary" [disabled]="editForm.invalid">
+      💾 Save Changes
+    </button>
+  </form>
+</div>

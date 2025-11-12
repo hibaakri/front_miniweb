@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <button class="btn btn-primary mb-3" (click)="newProduit()">➕ Nouveau produit</button>
+
+  <ul class="list-group mb-4">
+    <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let produit of produits">
+      <span>
+        <strong>{{ produit.nomProduit }}</strong> — {{ produit.prixProduit }} DT
+      </span>
+      <div>
+        <button class="btn btn-sm btn-warning me-2" (click)="selectProduit(produit)">✏️ Modifier</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteProduit(produit.idProduit!)">🗑️ Supprimer</button>
+      </div>
+    </li>
+  </ul>
+
+  <div *ngIf="selectedProduit" class="card p-3 shadow-sm">
+    <h3 class="mb-3">Modifier le produit</h3>
+    <form (ngSubmit)="saveProduit()">
+      <div class="mb-3">
+        <label>Nom du produit</label>
+        <input type="text" class="form-control" [(ngModel)]="selectedProduit.nomProduit" name="nomProduit" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Description</label>
+        <input type="text" class="form-control" [(ngModel)]="selectedProduit.description" name="description" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Quantité</label>
+        <input type="number" class="form-control" [(ngModel)]="selectedProduit.quantiteProduit" name="quantiteProduit" required>
+      </div>
+
+      <div class="mb-3">
+        <label>Prix</label>
+        <input type="number" class="form-control" [(ngModel)]="selectedProduit.prixProduit" name="prixProduit" required>
+      </div>
+
+      <button type="submit" class="btn btn-success">💾 Enregistrer</button>
+    </form>
+  </div>
+</div>
